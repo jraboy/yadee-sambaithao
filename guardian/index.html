@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>น้องยาดี ผู้พิทักษ์ไร่ใบยา</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;background:#2d5a16;color:#fff6e0;font:18px/1.6 Mitr,"Noto Sans Thai",sans-serif;text-align:center}
+button{min-height:44px;padding:0 24px;border:0;border-radius:12px;background:#e6b04a;color:#23180a;font:inherit}
+</style>
+</head>
+<body>
+<h1>น้องยาดี ผู้พิทักษ์ไร่ใบยา</h1>
+<p id="msg" role="status">กำลังโหลดเกม</p>
+<button id="again" hidden>ลองใหม่</button>
+<script>
+// ตัวเกมอยู่ใน Apps Script ทั้งหมด หน้านี้ดึงมาแสดงโดยไม่ส่งคุกกี้บัญชี Google
+const EXEC='https://script.google.com/macros/s/AKfycbykBFic4Ko0G1XsPE7pMVsCuROlYrXOpeiPcS2xT_nd9vUZl7aUFyk8veI6_vXamLnVIA/exec';
+// ทำหน้าที่แทน google.script.run
+function bridge(url){
+  const make=(ok,no)=>new Proxy({},{get:(_,k)=>
+    k==='withSuccessHandler'?f=>make(f,no):
+    k==='withFailureHandler'?f=>make(ok,f):
+    (...args)=>{fetch(url,{method:'POST',credentials:'omit',body:JSON.stringify({fn:k,args})})
+      .then(r=>r.json()).then(r=>{if(!r.ok)throw new Error('server');return r.value})
+      .then(v=>ok&&ok(v),e=>no&&no(e))}});
+  window.google={script:{run:make()}};
+}
+async function load(){
+  const msg=document.getElementById('msg'),again=document.getElementById('again');
+  again.hidden=true;msg.textContent='กำลังโหลดเกม';
+  try{
+    const r=await fetch(EXEC+'?api=page',{credentials:'omit'});
+    const html=await r.text();
+    if(!r.ok||!html.includes('yadi-guardian-parts'))throw new Error('bad page');
+    const boot='<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><script>('+bridge+')('+JSON.stringify(EXEC)+')<\/script>';
+    const page=/<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,m=>m+boot):html.replace(/^(\s*<!doctype[^>]*>)?/i,m=>m+boot);
+    document.open();document.write(page);document.close();
+  }catch(e){
+    console.warn(e);msg.textContent='โหลดเกมไม่สำเร็จ โปรดตรวจอินเทอร์เน็ตแล้วลองใหม่';again.hidden=false;
+  }
+}
+document.getElementById('again').onclick=load;
+load();
+</script>
+</body>
+</html>
