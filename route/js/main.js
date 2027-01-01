@@ -3,14 +3,14 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { makeHero, poseHero, HEROES } from './models.js';
 import { wear } from './outfit.js';
-import { initAudio, setMuted, audio, playMusic, sfx } from './audio.js';
+import { initAudio, setMuted, audio, playMusic, sfx } from './audio.js?v=3';
 import LEVELS from './levels.js';
 import { walk, near, key, packed, fits, shape, PASS } from './rules.js';
 import { FACTS, QUIZ, SOURCES, factOf } from './know.js';
 import { AREAS, buildMap, buildTitle, buildWin, buildPack, setEnv, drop } from './world.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { aiRoute, aiPack, KM } from './ai.js';
-import * as db from './db.js';
+import * as db from './db.js?v=3';
 import { SCENES, friendsAt, player as cutPlayer } from './cut.js';
 
 const $ = i => document.getElementById(i), KEY = 'yadi-route-1', LIST = 'yadi-route-players', IT = ['tarp', 'fuel', 'cut'], ITN = ['ผ้าใบกันฝน', 'น้ำมันสำรอง', 'เปิดถนนปิด', 'AI เส้นทาง', 'AI จัดของ'], MAX = LEVELS.length;
