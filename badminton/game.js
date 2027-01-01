@@ -19,6 +19,7 @@ const SK = [{n: 'ใบยาสด', s: {band: '#e23d4b'}}, {n: 'ชมพู�
 const CAP = {7: 9, 11: 15, 21: 30};
 
 /* ---------- เวที: หมุนเป็นแนวนอนเมื่อถือโทรศัพท์แนวตั้ง ---------- */
+if (!$('tF')) { const b = document.createElement('button'); b.id = 'tF'; b.textContent = 'เต็มจอ'; $('tg').prepend(b); }   // หน้าเก่าที่เบราว์เซอร์จำไว้ยังไม่มีปุ่มนี้
 const stage = $('stage'); let SW = 1, SH = 1, UI = 1, offY = 0, rot = false;
 let fx = null;
 const ren = new T.WebGLRenderer({canvas: $('cv'), antialias: true, alpha: true}); ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; ren.toneMapping = T.NeutralToneMapping; ren.toneMappingExposure = 1.05;
