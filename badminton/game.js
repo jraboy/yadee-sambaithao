@@ -394,10 +394,13 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { pau
 const PAGE = 'https://jraboy.github.io/yadee-sambaithao/badminton/', root = document.documentElement, reqFs = root.requestFullscreen || root.webkitRequestFullscreen, canFs = !!reqFs && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
 const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement), alone = navigator.standalone === true || matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
 let autoFs = canFs && !alone && matchMedia('(pointer:coarse)').matches, wasFs = false;
-async function goFs() { try { await reqFs.call(root, {navigationUI: 'hide'}); await screen.orientation?.lock?.('landscape'); } catch {} }
+async function goFs() { try { await reqFs.call(root, {navigationUI: 'hide'}); } catch { return false; } try { await screen.orientation?.lock?.('landscape'); } catch {} return true; }
 function fsToggle() {
-  if (isFs()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (canFs) return goFs();
+  if (isFs()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (canFs) return goFs().then(ok => ok || fsHelp()); fsHelp();
+}
+function fsHelp() {
   const play = G.scr === 'play' && !G.net; if (play) G.pause = true; const line = /\bLine\//i.test(navigator.userAgent), out = line || top !== self, ios = /iPhone|iPod|iPad/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform);
+  if (!matchMedia('(pointer:coarse)').matches && !ios) return dlg(`<h2>เล่นแบบเต็มจอ</h2><p>เบราว์เซอร์ไม่อนุญาตให้เกมสั่งเต็มจอในตอนนี้ ใช้ปุ่มลัดแทนได้</p><ul><li><b>Mac:</b> Control + Command + F</li><li><b>Windows:</b> F11</li></ul><div class="r"><button class="b go" data-a="${play ? 'resume' : 'close'}">เข้าใจแล้ว</button></div>`);
   dlg(`<h2>เล่นแบบเต็มจอ</h2><p>${ios ? 'iPhone ไม่ให้เว็บสั่งเต็มจอเอง ทำครั้งเดียวตามนี้' : 'เบราว์เซอร์นี้สั่งเต็มจอไม่ได้ ทำครั้งเดียวตามนี้'}</p><ul>${out ? `<li>แตะ <b>เปิดในเบราว์เซอร์</b> ด้านล่างก่อน</li>` : ''}<li>${ios ? 'แตะปุ่ม <b>แชร์</b> ของ Safari (บางรุ่นอยู่ในปุ่ม ⋯)' : 'แตะเมนูของเบราว์เซอร์'}</li><li>เลือก <b>เพิ่มไปยังหน้าจอโฮม</b></li><li>เปิดเกมจากไอคอนน้องยาดี จะไม่มีแถบเบราว์เซอร์</li></ul><div class="r">${out ? `<a class="b go" style="display:grid;place-items:center;color:inherit;text-decoration:none" target="${line ? '_top' : '_blank'}" rel="noopener" href="${PAGE}?openExternalBrowser=1">เปิดในเบราว์เซอร์</a>` : ''}<button class="b ${out ? '' : 'go'}" data-a="${play ? 'resume' : 'close'}">เข้าใจแล้ว</button></div>`);
 }
 const fsSync = () => { const on = isFs(); if (wasFs && !on) autoFs = false; wasFs = on; $('mFull').textContent = on ? 'ออกจากเต็มจอ' : 'เต็มจอ'; $('mFull').hidden = alone; $('tF').hidden = alone || on; refit(); };
