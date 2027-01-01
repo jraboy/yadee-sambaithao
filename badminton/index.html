@@ -2,6 +2,8 @@
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>น้องยาดี แบดมินตัน</title>
 <meta name="description" content="เกมแบดมินตัน 3 มิติ น้องยาดี เล่นได้ทันทีโดยไม่ต้องเข้าสู่ระบบ">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="แบดน้องยาดี"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#123a26">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,600;1,700;1,800&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -39,7 +41,7 @@ h1,h2,.t{font-weight:800;font-style:italic;line-height:1.05;margin:0}
 .op{display:flex;flex-direction:column;justify-content:center;gap:9px}#box .seg button{background:#e3e9d4}#box .seg button[aria-pressed=true]{background:var(--sun)}.seg{display:flex;gap:8px}.seg button{flex:1;min-height:46px;border-radius:12px;background:#ffffff1f;font-weight:600;font-size:17px}.seg button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
 .hud{position:absolute;inset:0;pointer-events:none}.hud button{pointer-events:auto}
 #sb{position:absolute;left:12px;top:10px;display:grid;grid-template-columns:auto 44px 44px auto;background:#0d2c1ce8;border-radius:12px;overflow:hidden;align-items:stretch}
-#sb span{padding:5px 12px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;line-height:28px}
+#sb span{padding:5px 10px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;line-height:28px}
 #sb b{font:italic 800 24px/38px Kanit,sans-serif;text-align:center;background:#ffffff1c}#sb b.sv{background:var(--sun);color:var(--ink)}
 #sb i{grid-column:span 2;height:5px;background:#0006}#sb i::before{content:"";display:block;height:100%;width:var(--w,100%);background:#8be28f}#sb i+i::before{background:var(--pink);margin-left:auto}
 #tg{position:absolute;right:12px;top:10px;display:flex;gap:6px}#tg button{min-height:44px;border-radius:12px;background:#0d2c1ce8;font-size:13px;line-height:1.2;padding:3px 11px}#tg b{display:block;color:var(--sun);font-weight:600}#tg button:disabled{opacity:.55}
@@ -81,7 +83,7 @@ h1,h2,.t{font-weight:800;font-style:italic;line-height:1.05;margin:0}
  <div class="hud" id="hud" hidden>
   <div id="joy"><div id="jb"><div id="jk">วิ่ง</div></div></div>
   <div id="sb"><span id="n0"></span><b id="s0">0</b><b id="s1">0</b><span id="n1"></span><i id="e0"></i><i id="e1"></i><i id="g0"></i><i id="g1"></i></div>
-  <div id="tg"><button id="tC">กล้อง<b></b></button><button id="tA">ช่วยวิ่ง<b></b></button><button id="tR">รีเพลย์<b></b></button><button id="tS">เสียง<b></b></button><button id="tP">พัก<b>II</b></button></div>
+  <div id="tg"><button id="tF" aria-label="เต็มจอ" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#ffc93c" stroke-width="2.6" style="display:block" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button><button id="tC">กล้อง<b></b></button><button id="tA">ช่วยวิ่ง<b></b></button><button id="tR">รีเพลย์<b></b></button><button id="tS">เสียง<b></b></button><button id="tP">พัก<b>II</b></button></div>
   <button class="sh" id="bD">โด่ง</button><button class="sh" id="bH">หยอด</button><button class="sh" id="bT">ตบ</button><button class="sh" id="bX">ไม้<br>ตาย</button>
   <div id="msg" role="status"></div><div id="tip" hidden></div><div id="ban" hidden></div><div id="pop" hidden></div>
   <div id="sx" hidden><img alt=""><div><small></small><b></b></div></div>
