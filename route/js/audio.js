@@ -4,7 +4,9 @@ const plucks = new Map(), last = {};
 export const audio = { muted: false };
 const hz = n => 440 * 2 ** ((n - 69) / 12);
 export function initAudio(C) {
-  if (ctx) { ctx.resume?.(); return; }
+  // ให้ iPhone เล่นเสียงแม้เปิดสวิตช์ปิดเสียงข้างเครื่อง
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { }
+  if (ctx) { if (ctx.state !== 'running') ctx.resume?.(); return; }
   const AC = C || window.AudioContext || window.webkitAudioContext; if (!AC) return;
   ctx = C ? new C() : new AC(); buildGraph(); ctx.resume?.();
   document.addEventListener('visibilitychange', () => document.hidden ? ctx.suspend() : ctx.resume());
@@ -12,7 +14,7 @@ export function initAudio(C) {
 function buildGraph() {
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; comp.release.value = .18;
   master = ctx.createGain(); master.gain.value = audio.muted ? 0 : .74; master.connect(comp).connect(ctx.destination);
-  musicBus = ctx.createGain(); musicBus.gain.value = .34; musicBus.connect(master);
+  musicBus = ctx.createGain(); musicBus.gain.value = .6; musicBus.connect(master);
   sfxBus = ctx.createGain(); sfxBus.gain.value = 1.5; sfxBus.connect(master);
   const n = ctx.sampleRate * 1.6, ir = ctx.createBuffer(2, n, ctx.sampleRate);
   for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3.2; }
